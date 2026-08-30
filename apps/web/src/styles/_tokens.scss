@@ -1,0 +1,32 @@
+// 沿用 vops-v2/apps/specs DESIGN.md：一律淺色系。
+$bp-tablet: 768px;
+$bp-desktop: 1200px;
+
+:root {
+  color-scheme: light;
+  --theme-background: #f6f5f3;
+  --theme-surface: #ffffff;
+  --theme-surface-subtle: #fff7ed;
+  --theme-foreground: #262321;
+  --theme-foreground-soft: #3d3a37;
+  --theme-muted: #6b6765;
+  --theme-border: #d9d9d9;
+  --theme-accent: #ed7322;
+  --theme-accent-soft: #fff7ed;
+  --theme-highlight: #0888c1;
+  --theme-highlight-soft: #e6f4fb;
+  --theme-success: #389d5e;
+  --theme-success-soft: #eafded;
+  --theme-danger: #e11d48;
+  --theme-danger-soft: #ffe4ea;
+  --theme-warn: #d97706;
+  --theme-warn-soft: #fef3c7;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --grid-line: color-mix(in srgb, var(--theme-accent) 7%, transparent);
+  --shadow-sm: 0 10px 30px -18px rgba(38, 35, 33, 0.3);
+  --shadow-md: 0 20px 44px -22px rgba(38, 35, 33, 0.28);
+  --radius: 16px;
+}

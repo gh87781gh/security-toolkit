@@ -1,0 +1,150 @@
+@use 'tokens' as *;
+
+/* ---------- 上傳面板 ---------- */
+.st-drop {
+  border: 2px dashed var(--theme-border);
+  border-radius: var(--radius);
+  padding: 34px 24px;
+  text-align: center;
+  background: var(--theme-surface);
+  transition: border-color 0.16s ease, background 0.16s ease;
+  cursor: pointer;
+  &.over, &:hover { border-color: var(--theme-accent); background: var(--theme-accent-soft); }
+  input { display: none; }
+}
+.st-drop-title { font-size: 1.05rem; font-weight: 700; color: var(--theme-foreground); }
+.st-drop-sub { margin-top: 6px; font-size: 0.82rem; color: var(--theme-muted); }
+
+.st-form { display: grid; gap: 18px; margin-top: 18px; }
+.st-field-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--theme-muted); margin-bottom: 8px; display: block; }
+.st-radios { display: grid; gap: 10px; }
+@media (min-width: $bp-tablet) { .st-radios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-radio {
+  display: block;
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--theme-surface);
+  input { margin-right: 8px; accent-color: var(--theme-accent); }
+  &.on { border-color: var(--theme-accent); background: var(--theme-accent-soft); }
+  strong { display: inline; font-size: 0.92rem; }
+  p { margin-top: 4px; font-size: 0.78rem; color: var(--theme-muted); }
+}
+.st-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: var(--theme-surface);
+}
+.st-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.st-file-list {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  max-height: 160px;
+  overflow: auto;
+  background: var(--theme-surface-subtle);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--theme-foreground-soft);
+  list-style: none;
+}
+.st-error { color: var(--theme-danger); font-size: 0.85rem; font-weight: 700; }
+.st-tabs {
+  display: inline-flex;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  overflow: hidden;
+  button {
+    background: var(--theme-surface);
+    border: 0;
+    padding: 7px 16px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--theme-muted);
+    cursor: pointer;
+    &.on { background: var(--theme-accent); color: #fff; }
+  }
+}
+
+/* ---------- 進度 log ---------- */
+.st-log {
+  background: #1f1d1b;
+  color: #e8e4df;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  max-height: 420px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  box-shadow: var(--shadow-sm);
+}
+.st-log-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.st-log-time { color: #8a8580; }
+.st-log-tool { color: #7cc7ff; }
+.st-log-tool b { color: #ffb86b; margin-right: 8px; }
+.st-log-sys { color: #9a948e; font-style: italic; }
+.st-log-text { color: #e8e4df; white-space: pre-wrap; word-break: break-word; }
+.st-log-status { color: #9fe3a1; font-weight: 700; }
+.st-log-empty { color: #8a8580; }
+.st-spin {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 2px solid rgba(237,115,34,0.3);
+  border-top-color: var(--theme-accent);
+  border-radius: 50%;
+  animation: st-spin 0.9s linear infinite;
+}
+@keyframes st-spin { to { transform: rotate(360deg); } }
+
+/* ---------- 報告 ---------- */
+.st-report {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius);
+  padding: 28px clamp(18px, 3vw, 40px);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.st-report-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--theme-border); }
+.st-report-path { font-family: var(--font-mono); font-size: 0.74rem; color: var(--theme-muted); }
+
+.md {
+  font-size: 0.94rem;
+  h1 { font-size: 1.7rem; margin: 6px 0 16px; font-weight: 400; }
+  h2 { font-size: 1.3rem; margin: 30px 0 10px; padding-top: 10px; border-top: 1px solid var(--theme-border); }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+  h4 { font-size: 0.95rem; margin: 16px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 1.4em; margin: 8px 0; }
+  li { margin: 2px 0; }
+  blockquote { margin: 10px 0; padding: 6px 14px; border-left: 3px solid var(--theme-accent); background: var(--theme-accent-soft); }
+  code { font-size: 0.85em; background: var(--theme-surface-subtle); padding: 1px 5px; border-radius: 4px; }
+  pre { background: #1f1d1b; color: #e8e4df; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 0.78rem; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: inherit; }
+  hr { border: 0; border-top: 1px solid var(--theme-border); margin: 20px 0; }
+  a { color: var(--theme-accent); }
+  .table-scroll { max-width: 100%; overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  th, td { border: 1px solid var(--theme-border); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--theme-surface-subtle); font-weight: 800; }
+  .mermaid-box { margin: 12px 0; padding: 12px; background: #fff; border: 1px solid var(--theme-border); border-radius: 10px; overflow-x: auto; }
+  .mermaid-box svg { max-width: 100%; height: auto; }
+  .mermaid-err { color: var(--theme-danger); font-size: 0.78rem; }
+  .sev { font-weight: 800; padding: 0 6px; border-radius: 4px; }
+  .sev-critical { color: #fff; background: #9f1239; }
+  .sev-high { color: var(--theme-danger); background: var(--theme-danger-soft); }
+  .sev-medium { color: var(--theme-warn); background: var(--theme-warn-soft); }
+  .sev-low { color: var(--theme-success); background: var(--theme-success-soft); }
+}
+
+.st-report-nav-mobile { display: block; margin-bottom: 14px; }
+@media (min-width: $bp-desktop) { .st-report-nav-mobile { display: none; } }
